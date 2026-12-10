@@ -1,0 +1,28 @@
+<!--
+SPDX-FileCopyrightText: 2026 Roman Ondráček <Roman.Ondracek@vutbr.cz>
+
+SPDX-License-Identifier: MIT
+-->
+<Project Sdk="MSTest.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net48;net10.0</TargetFrameworks>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" PrivateAssets="all" />
+    <Reference Include="System.IO.Compression" />
+    <Reference Include="System.IO.Compression.FileSystem" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Vqf\Vqf.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- reference_data.npz is generated from the C++ implementation by generate_reference.py (not committed) -->
+    <None Include="reference_data.npz" CopyToOutputDirectory="PreserveNewest" Condition="Exists('reference_data.npz')" />
+    <None Include="..\..\..\tests\imu_data.npz" Link="imu_data.npz" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

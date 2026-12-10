@@ -49,6 +49,8 @@ A number of implementations in different programming languages is available:
 - Cython-based wrappers are provided that allow the fast C++ implementation to be used from **Python**.
 - Additionally, there is a (comparatively slow) implementation in **pure Python**.
 - A **pure Matlab** version is available as well.
+- A **pure C#** version (.NET Standard 2.0 and .NET 10, i.e. usable from .NET Framework 4.8 and modern .NET) is
+  available as well.
 
 See the following table for an overview of the implementations:
 
@@ -63,6 +65,8 @@ See the following table for an overview of the implementations:
 | **Pure Python (slow)** | :py:class:`vqf.PyVQF`    | --                       | --                        |
 +------------------------+--------------------------+--------------------------+---------------------------+
 | **Pure Matlab (slow)** | :mat:class:`VQF.m <VQF>` | --                       | --                        |
++------------------------+--------------------------+--------------------------+---------------------------+
+| **Pure C#**            | ``Vqf.VQF``              | --                       | ``Vqf.OfflineVQF.Run``    |
 +------------------------+--------------------------+--------------------------+---------------------------+
 
 VQF is licensed under the terms of the `MIT license <https://spdx.org/licenses/MIT.html>`_.

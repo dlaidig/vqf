@@ -19,3 +19,7 @@ CMakeLists.txt.user
 /vqf/basicvqf.cpp
 /vqf/vqf.cpython-*.so
 /vqf/basicvqf.cpython-*.so
+/vqf/csharp/.idea/
+/vqf/csharp/*/bin/
+/vqf/csharp/*/obj/
+/vqf/csharp/Vqf.Tests/reference_data.npz

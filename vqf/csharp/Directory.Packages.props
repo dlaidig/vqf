@@ -1,0 +1,25 @@
+<!--
+SPDX-FileCopyrightText: 2026 Roman Ondráček <Roman.Ondracek@vutbr.cz>
+
+SPDX-License-Identifier: MIT
+-->
+<Project>
+
+  <PropertyGroup>
+    <!-- pin transitive dependencies to the versions below (e.g. to avoid vulnerable versions) -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" />
+    <PackageVersion Include="System.Memory" Version="4.6.3" />
+    <!-- transitive dependency of MSTest on .NET Framework, pinned because of GHSA-jhxf-6qff-p2jg -->
+    <PackageVersion Include="System.Text.Json" Version="10.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- compile-time polyfills (e.g. System.Index/Range, IsExternalInit) for .NET Standard 2.0 and .NET Framework -->
+    <GlobalPackageReference Include="PolySharp" Version="1.17.1" />
+  </ItemGroup>
+
+</Project>

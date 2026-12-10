@@ -48,6 +48,8 @@ This project contains several implementations of VQF in different programming la
 - Cython-based wrappers are provided that allow the fast C++ implementation to be used from **Python**.
 - Additionally, there is a (comparatively slow) implementation in **pure Python**.
 - A **pure Matlab** version is available as well.
+- A **pure C#** version (.NET Standard 2.0 and .NET 10, i.e. usable from .NET Framework 4.8 and modern .NET) is
+  available as well.
 
 Additionally, you may find the following "inofficial" port useful:
 
