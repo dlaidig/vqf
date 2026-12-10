@@ -110,6 +110,40 @@ The following small C++ program calculates the same values as the Python example
         return 0;
     }
 
+C#
+--
+
+The following small C# program calculates the same values as the Python example and outputs a csv file:
+
+.. code-block:: csharp
+
+    using System;
+    using Vqf;
+
+    static void Run(bool basic)
+    {
+        var gyr = new Vector3D(0.01745329, 0.01745329, 0.01745329); // 1 °/s in rad/s
+        var acc = new Vector3D(5.663806, 5.663806, 5.663806); // 9.81/sqrt(3) m/s²
+
+        var parameters = basic
+            ? new VQFParams { RestBiasEstEnabled = false, MotionBiasEstEnabled = false, MagDistRejectionEnabled = false }
+            : new VQFParams();
+
+        var vqf = new VQF(parameters, 0.01);
+        for (int i = 0; i < 6000; i++)
+        {
+            vqf.Update(gyr, acc);
+            QuaternionD quat = vqf.Quat6D;
+            Console.WriteLine(FormattableString.Invariant(
+                $"{(basic ? 1 : 0)}, {i}, {quat.W}, {quat.X}, {quat.Y}, {quat.Z}"));
+        }
+    }
+
+    Run(false);
+    Run(true);
+
+For offline processing of a whole recording, use ``OfflineVQF.Run(gyr, acc, mag, ts)`` with arrays of ``Vector3D``.
+
 Matlab
 ------
 

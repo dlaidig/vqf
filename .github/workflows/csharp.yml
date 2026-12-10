@@ -1,0 +1,99 @@
+# SPDX-FileCopyrightText: 2026 Roman Ondráček <Roman.Ondracek@vutbr.cz>
+#
+# SPDX-License-Identifier: MIT
+
+name: C#
+
+on: [push, pull_request]
+
+defaults:
+  run:
+    working-directory: vqf/csharp
+
+jobs:
+  format:
+    name: Check C# code style
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: vqf/csharp/global.json
+
+      # style rules are also enforced during the build (EnforceCodeStyleInBuild), this additionally checks whitespace
+      - name: Run dotnet format
+        run: dotnet format Vqf.slnx --verify-no-changes --verbosity diagnostic
+
+  reference-data:
+    name: Generate reference data from C++
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      # builds the Python wrapper of the C++ implementation from this commit
+      - name: Install vqf Python package
+        working-directory: .
+        run: pip install .
+
+      - name: Generate reference data
+        working-directory: .
+        run: python vqf/csharp/Vqf.Tests/generate_reference.py
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: reference-data
+          path: vqf/csharp/Vqf.Tests/reference_data.npz
+          retention-days: 7
+
+  tests:
+    name: Run C# tests (${{ matrix.os }})
+    needs: reference-data
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # .NET Framework 4.8 tests can only run on Windows
+          - os: windows-2025
+            frameworks: net48 net10.0
+          - os: ubuntu-24.04
+            frameworks: net10.0
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: vqf/csharp/global.json
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: reference-data
+          path: vqf/csharp/Vqf.Tests
+
+      - name: Build
+        run: dotnet build Vqf.slnx -c Release
+
+      - name: Run tests
+        shell: bash
+        run: |
+          for fw in ${{ matrix.frameworks }}; do
+            dotnet test --solution Vqf.slnx -c Release --no-build -f "$fw"
+          done
+
+      - name: Pack
+        if: matrix.os == 'ubuntu-24.04'
+        run: dotnet pack Vqf/Vqf.csproj -c Release --no-build -o ${{ github.workspace }}/artifacts
+
+      - uses: actions/upload-artifact@v6
+        if: matrix.os == 'ubuntu-24.04'
+        with:
+          name: nuget
+          path: artifacts/*.nupkg

@@ -1,0 +1,32 @@
+<!--
+SPDX-FileCopyrightText: 2026 Roman Ondráček <Roman.Ondracek@vutbr.cz>
+
+SPDX-License-Identifier: MIT
+-->
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- netstandard2.0 covers .NET Framework 4.6.1+ (incl. 4.8), net10.0 is used by modern .NET -->
+    <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IsAotCompatible Condition="'$(TargetFramework)' == 'net10.0'">true</IsAotCompatible>
+
+    <PackageId>VQF</PackageId>
+    <Version>2.1.2</Version>
+    <Authors>Daniel Laidig</Authors>
+    <Description>A Versatile Quaternion-based Filter for IMU Orientation Estimation (pure C# implementation).</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://vqf.readthedocs.io</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/dlaidig/vqf</RepositoryUrl>
+    <PackageTags>imu;orientation;sensor-fusion;quaternion;ahrs</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vqf.Tests" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(TargetFramework)' == 'netstandard2.0'">
+    <PackageReference Include="System.Memory" />
+  </ItemGroup>
+
+</Project>
